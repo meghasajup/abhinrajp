@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Download } from "lucide-react";
 import abhin from "/images/abhin.png";
 
 const ROLES = [
@@ -7,6 +7,9 @@ const ROLES = [
   { title: "UI/UX DESIGNER", num: "02 / 03" },
   { title: "App Deployment", num: "03 / 03" },
 ];
+
+// Replace this with your actual Google Drive link
+const CV_DRIVE_LINK = "https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing";
 
 export default function Hero({
   onOpenContact,
@@ -153,6 +156,17 @@ export default function Hero({
             <button onClick={() => onNavigate("#doors")} className="glass-pill px-6 py-3 rounded-full font-medium text-sm text-[var(--foreground)] transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] cursor-pointer">
               See my work
             </button>
+
+            {/* Download CV */}
+            <a
+              href={CV_DRIVE_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group glass-pill flex items-center gap-2 px-6 py-3 rounded-full font-medium text-sm text-[var(--foreground)] transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] cursor-pointer"
+            >
+              <span>Download CV</span>
+              <Download className="w-3.5 h-3.5 transition-transform group-hover:translate-y-0.5" />
+            </a>
           </div>
         </div>
 
