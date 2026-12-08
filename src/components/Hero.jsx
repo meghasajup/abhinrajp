@@ -8,8 +8,7 @@ const ROLES = [
   { title: "App Deployment", num: "03 / 03" },
 ];
 
-const CV_DRIVE_LINK =
-  "https://drive.google.com/drive/u/1/folders/1Am6oo6jlygXmnXsc6gf0WNueoS_2yERa";
+const CV_DRIVE_LINK = "https://drive.google.com/file/d/1pB93UHRfa_no4hplb4iBIWBft6pEcQGj/view?usp=drive_link";
 
 export default function Hero({ onOpenContact, onNavigate }) {
   const [roleIndex, setRoleIndex] = useState(0);
