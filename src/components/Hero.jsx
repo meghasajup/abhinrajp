@@ -8,7 +8,8 @@ const ROLES = [
   { title: "App Deployment", num: "03 / 03" },
 ];
 
-const CV_DRIVE_LINK = "https://drive.google.com/file/d/1pB93UHRfa_no4hplb4iBIWBft6pEcQGj/view?usp=drive_link";
+const CV_DRIVE_LINK =
+  "https://drive.google.com/file/d/1pB93UHRfa_no4hplb4iBIWBft6pEcQGj/view?usp=drive_link";
 
 export default function Hero({ onOpenContact, onNavigate }) {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -81,11 +82,7 @@ export default function Hero({ onOpenContact, onNavigate }) {
             I am a
           </h2>
 
-          <div
-            className="calendar-container relative cursor-pointer select-none w-full max-w-[440px] my-3"
-            onClick={flipToNext}
-            title="Click to turn page"
-          >
+          <div className="calendar-container relative cursor-pointer select-none w-full max-w-[440px] my-3" onClick={flipToNext} title="Click to turn page">
             {/* Floating Shadow */}
             <div className="absolute inset-x-2 -bottom-2.5 h-10 bg-black/10 dark:bg-black/40 rounded-[20px] blur-md rotate-[-3.5deg] pointer-events-none" />
             {/* Paper Stack Layers */}
@@ -144,41 +141,28 @@ export default function Hero({ onOpenContact, onNavigate }) {
 
           {/* Description */}
           <p className="max-w-[460px] text-[15px] sm:text-[16px] text-[var(--hero-desc)] leading-[1.7] mt-4 mb-6 font-normal">
-            Flutter Developer with 3+ years of experience building scalable,
-            high-performance Android and iOS applications with a focus on clean
-            architecture and seamless user experiences.
+            Flutter Developer with 3+ years of experience building scalable, high-performance Android and iOS applications with a focus on clean architecture and seamless user experiences.
           </p>
 
           {/* Action buttons */}
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full max-w-[295px] sm:max-w-none">
             {/* Hire me */}
-            <button
-              onClick={onOpenContact}
-              className="group flex items-center gap-3 px-6 py-3 rounded-full bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] font-medium text-sm transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] shadow-lg cursor-pointer"
-            >
+            <button onClick={onOpenContact} className="group flex items-center justify-center gap-2 sm:gap-3 px-4 py-2.5 sm:px-6 sm:py-3 rounded-full bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] font-medium text-xs sm:text-sm transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] shadow-lg cursor-pointer">
               <span>Hire me</span>
-              <span className="w-6 h-6 rounded-full bg-[var(--btn-icon-bg)] flex items-center justify-center transition-transform group-hover:translate-x-1">
-                <ArrowRight className="w-3.5 h-3.5" />
+              <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[var(--btn-icon-bg)] flex items-center justify-center transition-transform group-hover:translate-x-1">
+                <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               </span>
             </button>
 
             {/* See My Work */}
-            <button
-              onClick={() => onNavigate("#doors")}
-              className="glass-pill px-6 py-3 rounded-full font-medium text-sm text-[var(--foreground)] transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] cursor-pointer"
-            >
+            <button onClick={() => onNavigate("#doors")} className="glass-pill flex items-center justify-center px-4 py-2.5 sm:px-6 sm:py-3 rounded-full font-medium text-xs sm:text-sm text-[var(--foreground)] transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] cursor-pointer">
               See my work
             </button>
 
             {/* Download CV */}
-            <a
-              href={CV_DRIVE_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group glass-pill flex items-center gap-2 px-6 py-3 rounded-full font-medium text-sm text-[var(--foreground)] transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] cursor-pointer"
-            >
+            <a href={CV_DRIVE_LINK} target="_blank" rel="noopener noreferrer" className="col-span-2 sm:col-span-1 group glass-pill flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-6 sm:py-3 rounded-full font-medium text-xs sm:text-sm text-[var(--foreground)] transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] cursor-pointer">
               <span>Download CV</span>
-              <Download className="w-3.5 h-3.5 transition-transform group-hover:translate-y-0.5" />
+              <Download className="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform group-hover:translate-y-0.5" />
             </a>
           </div>
         </div>
@@ -188,13 +172,7 @@ export default function Hero({ onOpenContact, onNavigate }) {
           {/* Background Glow */}
           <div className="absolute w-[300px] sm:w-[440px] h-[300px] sm:h-[440px] rounded-full bg-[var(--hero-glow)] blur-3xl bottom-12 right-0 pointer-events-none" />
           {/* Portrait Container */}
-          <div
-            ref={portraitRef}
-            style={{ "--mouse-x": "-200px", "--mouse-y": "-200px" }}
-            className="relative w-full max-w-[320px] sm:max-w-[390px] lg:max-w-[430px] flex justify-center items-end overflow-visible cursor-pointer"
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-          >
+          <div ref={portraitRef} style={{ "--mouse-x": "-200px", "--mouse-y": "-200px" }} className="relative w-full max-w-[320px] sm:max-w-[390px] lg:max-w-[430px] flex justify-center items-end overflow-visible cursor-pointer" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
             {/* Light Grey Tinted Base Image */}
             <img
               src={abhin}
