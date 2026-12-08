@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { ArrowRight, ChevronDown, Download } from "lucide-react";
 import abhin from "/images/abhin.png";
 
@@ -8,24 +8,18 @@ const ROLES = [
   { title: "App Deployment", num: "03 / 03" },
 ];
 
-// Replace this with your actual Google Drive link
-const CV_DRIVE_LINK = "https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing";
+const CV_DRIVE_LINK =
+  "https://drive.google.com/drive/u/1/folders/1Am6oo6jlygXmnXsc6gf0WNueoS_2yERa";
 
-export default function Hero({
-  onOpenContact,
-  onNavigate,
-}) {
+export default function Hero({ onOpenContact, onNavigate }) {
   const [roleIndex, setRoleIndex] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
-  const [mousePosition, setMousePosition] = useState({
-    x: -200,
-    y: -200,
-  });
+  const portraitRef = useRef(null);
 
   const currentRole = ROLES[roleIndex];
   const nextRole = ROLES[(roleIndex + 1) % ROLES.length];
 
-  // Page Flip control
+  // Page flip control
   const flipToNext = useCallback(() => {
     if (isFlipping) return;
     setIsFlipping(true);
@@ -45,24 +39,29 @@ export default function Hero({
     setIsFlipping(false);
   };
 
-  // Mouse Interaction for Portrait Spotlight
+  // Update CSS variables directly to avoid re-rendering the hero on pointer move
   const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMousePosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
+    const el = portraitRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = `${e.clientX - rect.left}px`;
+    const y = `${e.clientY - rect.top}px`;
+    el.style.setProperty("--mouse-x", x);
+    el.style.setProperty("--mouse-y", y);
   };
 
   const handleMouseLeave = () => {
-    setMousePosition({
-      x: -200,
-      y: -200,
-    });
+    const el = portraitRef.current;
+    if (!el) return;
+    el.style.setProperty("--mouse-x", "-200px");
+    el.style.setProperty("--mouse-y", "-200px");
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex flex-col justify-between pt-36 sm:pt-40 pb-8 px-5 sm:px-8 overflow-hidden bg-[var(--background)] text-[var(--foreground)] rounded-b-[40px] sm:rounded-b-[60px] shadow-[0_20px_40px_rgba(0,0,0,0.06)]">
+    <section
+      id="home"
+      className="relative min-h-screen flex flex-col justify-between pt-36 sm:pt-40 pb-8 px-5 sm:px-8 overflow-hidden bg-[var(--background)] text-[var(--foreground)] rounded-b-[40px] sm:rounded-b-[60px] shadow-[0_20px_40px_rgba(0,0,0,0.06)]"
+    >
       {/* Main hero container */}
       <div className="relative z-10 w-full max-w-[70rem] mx-auto flex-1 grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-10 my-auto">
         {/* Left content */}
@@ -77,13 +76,17 @@ export default function Hero({
 
           {/* Main Heading */}
           <h1 className="w-full text-[clamp(36px,3.8vw,50px)] leading-[1.08] font-extrabold tracking-[-0.045em] text-[var(--foreground)] mb-1">
-            Hi, I'm Abhinraj.
+            Hi, I&apos;m Abhinraj.
           </h1>
           <h2 className="text-[clamp(36px,3.8vw,50px)] leading-[1.08] font-bold tracking-[-0.045em] text-[var(--hero-subtitle)] mb-4">
             I am a
           </h2>
 
-          <div className="calendar-container relative cursor-pointer select-none w-full max-w-[440px] my-3" onClick={flipToNext} title="Click to turn page">
+          <div
+            className="calendar-container relative cursor-pointer select-none w-full max-w-[440px] my-3"
+            onClick={flipToNext}
+            title="Click to turn page"
+          >
             {/* Floating Shadow */}
             <div className="absolute inset-x-2 -bottom-2.5 h-10 bg-black/10 dark:bg-black/40 rounded-[20px] blur-md rotate-[-3.5deg] pointer-events-none" />
             {/* Paper Stack Layers */}
@@ -92,7 +95,6 @@ export default function Hero({
 
             {/* Page Stage */}
             <div className="calendar-page-stage relative">
-
               {/* Next page (Static underneath) */}
               <div className="calendar-next-page absolute inset-0 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-5 sm:px-6 pt-4 pb-3 shadow-sm flex flex-col justify-between">
                 <span className="text-[clamp(22px,2.8vw,34px)] font-black tracking-[-0.04em] text-neutral-900 dark:text-white whitespace-nowrap overflow-hidden text-ellipsis">
@@ -110,7 +112,11 @@ export default function Hero({
                   if (e.target === e.currentTarget && isFlipping) {
                     handlePageTurnComplete();
                   }
-                }} className={`calendar-current-page ${isFlipping ? "calendar-page-turning" : ""}`}>
+                }}
+                className={`calendar-current-page ${
+                  isFlipping ? "calendar-page-turning" : ""
+                }`}
+              >
                 {/* Front Side */}
                 <div className="calendar-paper-front rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 px-5 sm:px-6 pt-4 pb-3 flex flex-col justify-between">
                   <span className="text-[clamp(22px,2.8vw,34px)] font-black tracking-[-0.04em] text-neutral-900 dark:text-white whitespace-nowrap overflow-hidden text-ellipsis">
@@ -139,13 +145,18 @@ export default function Hero({
 
           {/* Description */}
           <p className="max-w-[460px] text-[15px] sm:text-[16px] text-[var(--hero-desc)] leading-[1.7] mt-4 mb-6 font-normal">
-            Flutter Developer with 3+ years of experience building scalable, high-performance Android and iOS applications with a focus on clean architecture and seamless user experiences.
+            Flutter Developer with 3+ years of experience building scalable,
+            high-performance Android and iOS applications with a focus on clean
+            architecture and seamless user experiences.
           </p>
 
           {/* Action buttons */}
           <div className="flex flex-wrap items-center gap-3">
             {/* Hire me */}
-            <button onClick={onOpenContact} className="group flex items-center gap-3 px-6 py-3 rounded-full bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] font-medium text-sm transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] shadow-lg cursor-pointer">
+            <button
+              onClick={onOpenContact}
+              className="group flex items-center gap-3 px-6 py-3 rounded-full bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] font-medium text-sm transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] shadow-lg cursor-pointer"
+            >
               <span>Hire me</span>
               <span className="w-6 h-6 rounded-full bg-[var(--btn-icon-bg)] flex items-center justify-center transition-transform group-hover:translate-x-1">
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -153,7 +164,10 @@ export default function Hero({
             </button>
 
             {/* See My Work */}
-            <button onClick={() => onNavigate("#doors")} className="glass-pill px-6 py-3 rounded-full font-medium text-sm text-[var(--foreground)] transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] cursor-pointer">
+            <button
+              onClick={() => onNavigate("#doors")}
+              className="glass-pill px-6 py-3 rounded-full font-medium text-sm text-[var(--foreground)] transition-all duration-300 hover:scale-[1.04] active:scale-[0.97] cursor-pointer"
+            >
               See my work
             </button>
 
@@ -175,7 +189,13 @@ export default function Hero({
           {/* Background Glow */}
           <div className="absolute w-[300px] sm:w-[440px] h-[300px] sm:h-[440px] rounded-full bg-[var(--hero-glow)] blur-3xl bottom-12 right-0 pointer-events-none" />
           {/* Portrait Container */}
-          <div className="relative w-full max-w-[320px] sm:max-w-[390px] lg:max-w-[430px] flex justify-center items-end overflow-visible cursor-pointer" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
+          <div
+            ref={portraitRef}
+            style={{ "--mouse-x": "-200px", "--mouse-y": "-200px" }}
+            className="relative w-full max-w-[320px] sm:max-w-[390px] lg:max-w-[430px] flex justify-center items-end overflow-visible cursor-pointer"
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+          >
             {/* Light Grey Tinted Base Image */}
             <img
               src={abhin}
@@ -191,20 +211,9 @@ export default function Hero({
               aria-hidden="true"
               className="absolute inset-0 w-full h-full object-contain select-none pointer-events-none"
               style={{
-                clipPath: `
-                  circle(
-                    90px at
-                    ${mousePosition.x}px
-                    ${mousePosition.y}px
-                  )
-                `,
-                WebkitClipPath: `
-                  circle(
-                    90px at
-                    ${mousePosition.x}px
-                    ${mousePosition.y}px
-                  )
-                `,
+                clipPath: "circle(90px at var(--mouse-x) var(--mouse-y))",
+                WebkitClipPath:
+                  "circle(90px at var(--mouse-x) var(--mouse-y))",
                 transition: "clip-path 0.03s ease-out",
               }}
               draggable="false"
@@ -215,9 +224,7 @@ export default function Hero({
 
       {/* Bottom ribbon */}
       <div className="relative z-10 w-full max-w-[70rem] mx-auto border-t border-[var(--line)] pt-5 flex flex-col sm:flex-row items-center justify-between text-[10px] sm:text-[11px] font-mono font-medium tracking-wider text-[var(--muted)] uppercase gap-3">
-        <span className="hidden md:inline">
-          FLUTTER DEVELOPER
-        </span>
+        <span className="hidden md:inline">FLUTTER DEVELOPER</span>
 
         <div className="flex items-center gap-1.5 hover:text-[var(--foreground)] transition-colors">
           <span>SCROLL TO EXPLORE</span>
