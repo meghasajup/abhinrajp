@@ -9,7 +9,7 @@ const ROLES = [
 ];
 
 const CV_DRIVE_LINK =
-  "https://drive.google.com/file/d/1pB93UHRfa_no4hplb4iBIWBft6pEcQGj/view?usp=drive_link";
+  "https://drive.google.com/file/d/1us6V0Usb0TtEVnS4XXjGwSYRqp9OuCRV/view?usp=drive_link";
 
 export default function Hero({ onOpenContact, onNavigate }) {
   const [roleIndex, setRoleIndex] = useState(0);
